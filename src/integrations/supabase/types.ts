@@ -23,6 +23,7 @@ export type Database = {
           pronunciation_score: number | null
           role: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_id: string
@@ -60,6 +61,7 @@ export type Database = {
           started_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avg_pronunciation_score?: number | null
           ended_at?: string | null
@@ -100,6 +102,7 @@ export type Database = {
           total_subskills: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_subskills?: number | null
           correct_answers?: number
@@ -150,6 +153,7 @@ export type Database = {
           user_id: string
           user_response: string
         }
+        ComputedFields: never
         Insert: {
           conversation_id?: string | null
           correct_response: string
@@ -197,6 +201,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_level?: string | null
@@ -230,6 +235,7 @@ export type Database = {
           total_questions: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           answers?: Json | null
           assigned_level: string
@@ -266,9 +272,10 @@ export type Database = {
           total_lessons_completed: number
           updated_at: string
           user_id: string
-          weekly_minutes: Json
+          weekly_minutes: NonNullable<Json>
           words_learned: number
         }
+        ComputedFields: never
         Insert: {
           best_streak?: number
           created_at?: string
@@ -282,7 +289,7 @@ export type Database = {
           total_lessons_completed?: number
           updated_at?: string
           user_id: string
-          weekly_minutes?: Json
+          weekly_minutes?: NonNullable<Json>
           words_learned?: number
         }
         Update: {
@@ -298,7 +305,7 @@ export type Database = {
           total_lessons_completed?: number
           updated_at?: string
           user_id?: string
-          weekly_minutes?: Json
+          weekly_minutes?: NonNullable<Json>
           words_learned?: number
         }
         Relationships: []
@@ -310,6 +317,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -333,6 +341,7 @@ export type Database = {
           session_token: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device_info?: string | null
