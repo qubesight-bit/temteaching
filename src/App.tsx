@@ -61,7 +61,7 @@ const App = () => (
                   <Route path="/privacy" element={<PrivacyPolicy />} />
                   
                   {/* Admin routes */}
-                  <Route path="/admin/users" element={<ProtectedRoute><AdminUsers /></ProtectedRoute>} />
+                  <Route path="/admin/users" element={<ProtectedRoute requireAuth><AdminUsers /></ProtectedRoute>} />
                   
                   {/* Protected routes - Require login AND approval */}
                   <Route path="/" element={<ProtectedRoute><Index /></ProtectedRoute>} />
@@ -85,8 +85,8 @@ const App = () => (
                   <Route path="/custom-exam" element={<ProtectedRoute><CustomExam /></ProtectedRoute>} />
                   <Route path="/spanish-coach" element={<ProtectedRoute><SpanishCoach /></ProtectedRoute>} />
                   <Route path="/listening-lab" element={<ProtectedRoute><ListeningLab /></ProtectedRoute>} />
-                  <Route path="/my-progress" element={<ProtectedRoute><MyProgress /></ProtectedRoute>} />
-                  <Route path="/admin/progress" element={<ProtectedRoute><AdminProgress /></ProtectedRoute>} />
+                  <Route path="/my-progress" element={<ProtectedRoute requireAuth><MyProgress /></ProtectedRoute>} />
+                  <Route path="/admin/progress" element={<ProtectedRoute requireAuth><AdminProgress /></ProtectedRoute>} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </BrowserRouter>
